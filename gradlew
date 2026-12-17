@@ -1,0 +1,16 @@
+
+#!/usr/bin/env sh
+
+APP_HOME=$(
+  cd -P -- "$(dirname -- "$0")" && pwd -P
+) || exit
+
+CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+
+if [ -n "$JAVA_HOME" ]; then
+  JAVACMD="$JAVA_HOME/bin/java"
+else
+  JAVACMD="java"
+fi
+
+exec "$JAVACMD" -Xmx2048m -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
